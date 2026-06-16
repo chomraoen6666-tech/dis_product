@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Average</title>
+</head>
+<body>
+
+<script>
+    let name = prompt("Enter Student Name:");
+    let math = Number(prompt("Enter Math Score:"));
+    let english = Number(prompt("Enter English Score:"));
+    let khmer = Number(prompt("Enter Khmer Score:"));
+
+    let avg = (math + english + khmer) / 3;
+    let grade;
+
+    if (avg >= 90) {
+        grade = "A";
+    } else if (avg >= 80) {
+        grade = "B";
+    } else if (avg >= 70) {
+        grade = "C";
+    } else if (avg >= 60) {
+        grade = "D";
+    } else {
+        grade = "F";
+    }
+
+    document.write("<h2>Student Result</h2>");
+    document.write("Name: " + name + "<br>");
+    document.write("Math: " + math + "<br>");
+    document.write("English: " + english + "<br>");
+    document.write("Khmer: " + khmer + "<br>");
+    document.write("Average: " + avg.toFixed(2) + "<br>");
+    document.write("Grade: " + grade);
+</script>
+
+</body>
+</html>

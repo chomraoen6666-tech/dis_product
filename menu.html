@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee House</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+        :root {
+      --brown:   #6B3A2A;
+      --caramel: #C4763A;
+      --cream:   #F5ECD7;
+      --dark:    #1A0E08;
+    }
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+body{
+    background:#f8f5f2;
+}
+
+.navbar{
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.brand{
+    font-weight:bold;
+    font-size:32px;
+}
+ .navbar-brand i { color::#2b1105; margin-right: .35rem; }
+ 
+    .nav-link {
+      color:gray !important;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .2s;
+      padding: .4rem .9rem !important;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: var(--caramel) !important; }
+ 
+    .navbar-toggler {
+      border: 1px solid rgba(196,118,58,.5);
+      padding: .3rem .6rem;
+    }
+    .navbar-toggler-icon {
+      background-image: url("https://i.pinimg.com/736x/78/26/60/782660211e58d448b76c581f40299b4c.jpg");
+    }
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 25%, rgba(107,58,42,.6) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 70% at 50% 55%, rgba(26,14,8,.9) 20%, transparent 100%),
+        linear-gradient(170deg, #2b1105 0%, #0e0603 55%, #1a0e08 100%);
+      overflow: hidden;
+      background-image: url("https://i.pinimg.com/736x/40/57/88/405788ea38952945b26b50a6b3f3f49e.jpg");
+    }
+ 
+    .hero-stream {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 0;
+      background: linear-gradient(to bottom, var(--caramel), var(--brown), transparent);
+      animation: streamDrop 2.6s ease-out forwards;
+      pointer-events: none;
+    }
+
+.product-card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+.product-img{
+    height:220px;
+    object-fit:cover;
+}
+
+.price{
+    color:#6F4E37;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.btn-coffee{
+    background:#6F4E37;
+    color:white;
+}
+
+.btn-coffee:hover{
+    background:#5a3d2b;
+    color:white;
+}
+
+.category-btn{
+    border-radius:30px;
+}
+
+footer{
+    background:#212529;
+    color:white;
+    padding:40px 0;
+    margin-top:50px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+<div class="container">
+
+<a class="navbar-brand brand" href="#">
+<i class="bi bi-cup-hot-fill"></i>
+Coffee House
+</a>
+
+<button class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" href="index.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="#">Products</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="dashboard.html">Dashboard</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Contact</a>
+</li>
+</ul>
+
+<form class="d-flex">
+<input class="form-control me-2" type="search" placeholder="Search Coffee">
+<button class="btn btn-outline-dark">Search</button>
+</form>
+
+</div>
+</div>
+</nav>
+<div class="container py-5 mt-5">
+
+<div class="text-center mb-5">
+<h1 class="fw-bold">Our Coffee Menu</h1>
+<p class="text-muted">
+Freshly brewed coffee and delicious bakery items
+</p>
+</div>
+<div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+
+<button class="btn btn-coffee category-btn">All</button>
+<button class="btn btn-outline-secondary category-btn">Espresso</button>
+<button class="btn btn-outline-secondary category-btn">Latte</button>
+<button class="btn btn-outline-secondary category-btn">Cappuccino</button>
+<button class="btn btn-outline-secondary category-btn">Mocha</button>
+<button class="btn btn-outline-secondary category-btn">Cold Brew</button>
+<button class="btn btn-outline-secondary category-btn">Cakes</button>
+<button class="btn btn-outline-secondary category-btn">Cookies</button>
+<button class="btn btn-outline-secondary category-btn">Croissants</button>
+<button class="btn btn-outline-secondary category-btn">Sandwiches</button>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Product 1 -->
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-primary">Espresso</small>
+
+<h5>Classic Espresso</h5>
+
+<p>Rich and bold espresso shot.</p>
+
+<div class="price">$3.50</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- Product 2 -->
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-success">Latte</small>
+
+<h5>Vanilla Latte</h5>
+
+<p>Espresso mixed with steamed milk.</p>
+
+<div class="price">$5.99</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-danger">Mocha</small>
+
+<h5>Chocolate Mocha</h5>
+
+<p>Coffee blended with chocolate.</p>
+
+<div class="price">$6.50</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-warning">Croissant</small>
+
+<h5>Butter Croissant</h5>
+
+<p>Freshly baked every morning.</p>
+
+<div class="price">$2.99</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-info">Cappuccino</small>
+
+<h5>Cappuccino Coffee</h5>
+
+<p>Smooth and refreshing.</p>
+
+<div class="price">$4.99</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-secondary">Cake</small>
+
+<h5>Cheesecake</h5>
+
+<p>Creamy and delicious dessert.</p>
+
+<div class="price">$4.50</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-dark">Cookie</small>
+
+<h5>Chocolate Cookie</h5>
+
+<p>Crunchy and sweet.</p>
+
+<div class="price">$1.99</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card product-card">
+
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af"
+class="card-img-top product-img">
+
+<div class="card-body">
+
+<small class="text-success">Sandwich</small>
+
+<h5>Chicken Sandwich</h5>
+
+<p>Perfect breakfast choice.</p>
+
+<div class="price">$5.50</div>
+
+<button class="btn btn-coffee w-100">
+Order Now
+</button>
+
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+<section class="container my-5">
+    <div class="row align-items-center bg-dark text-white rounded-4 p-5 shadow">
+
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-3">Ready to Order?</h2>
+
+            <p class="lead mb-4">
+                Order online for pickup or reserve a table for your next visit.
+            </p>
+
+            <a href="#" class="btn btn-warning btn-lg me-3">
+                Order Online
+            </a>
+
+            <a href="#" class="btn btn-outline-light btn-lg">
+                Reserve a Table
+            </a>
+        </div>
+        <div class="col-lg-6 mt-4 mt-lg-0">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="bg-secondary p-3 rounded-3 h-100">
+                        <h5>🕒 Opening Hours</h5>
+                        <p class="mb-1">Mon-Fri: 7am - 8pm</p>
+                        <p class="mb-0">Sat-Sun: 8am - 9pm</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bg-secondary p-3 rounded-3 h-100">
+                        <h5>📍 Location</h5>
+                        <p class="mb-1">123 Coffee Street</p>
+                        <p class="mb-0">Downtown, CA 94102</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bg-secondary p-3 rounded-3 h-100">
+                        <h5>📞 Contact</h5>
+                        <p class="mb-1">(555) 123-4567</p>
+                        <p class="mb-0">info@monkcoffee.com</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
